@@ -1,0 +1,8 @@
+services:
+  apache-httpd:
+    build: "."
+    restart: "on-failure"
+    network_mode: "host"
+
+    volumes:
+      - ./www:/app/www
