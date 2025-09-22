@@ -2,7 +2,7 @@ plugins {
     id 'java'
 }
 
-group = 'org.example'
+group = 'ru.velgan.web'
 version = '1.0-SNAPSHOT'
 
 repositories {
@@ -10,11 +10,9 @@ repositories {
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     implementation files('./libs/fastcgi-lib.jar')
 }
+
 // Этот блок нужен для сборки fat jar файла
 jar {
     manifest {
@@ -28,6 +26,3 @@ jar {
     archiveFileName = 'lab1.jar'
 }
 
-test {
-    useJUnitPlatform()
-}
