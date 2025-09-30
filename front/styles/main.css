@@ -8,22 +8,49 @@ body{
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    background: url('../assets/ким.png') center bottom/cover no-repeat fixed;
 }
 main{
     flex: 1;
 }
+.column {
+    background-color: rgba(255, 255, 255, 0.3); /* Белый цвет с 50% прозрачностью */
+    padding: 2px; /* Добавляет внутренний отступ, чтобы текст не прилипал к краям */
+    border-radius: 5px; /* Добавляет скругление углов, если нужно */
+}
+.column.input-section {
+    background-color: rgba(118, 23, 193, 0.3); /* Белый цвет с 50% прозрачностью */
+    padding: 2px; /* Добавляет внутренний отступ, чтобы текст не прилипал к краям */
+    border-radius: 5px; /* Добавляет скругление углов, если нужно */
+}
+.input-section{
+    color: aqua;
+}
+.results-section{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:20px;
+}
 
+.table-container {
+    max-height: 54vh;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+}
 .navbar{
     font-family: monospace;
 }
-
 .bazanavt {
     color: red;
     font-weight: bold;
     font-size: large;
 }
+.version {
+    color: #b81cc8;
+    font-weight: bold;
+    font-size: large;
+}
 #copyright {
-    background: #b81cc8;
     padding: 10px;
     text-align: center;
 }

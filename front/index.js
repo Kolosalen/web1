@@ -58,7 +58,7 @@ document.getElementById("data-form").addEventListener("submit", async function (
     const rowExecTime = newRow.insertCell(4);
     const rowResult = newRow.insertCell(5);
 
-    const response = await fetch("/fcgi-bin/app.jar", {
+    const response = await fetch("/fcgi-bin/lab1.jar", {
         method: "POST",
         headers:{
             "Content-Type": "application/json",
@@ -70,15 +70,21 @@ document.getElementById("data-form").addEventListener("submit", async function (
         x: state.x,
         y: state.y,
         r: state.r,
-        execTime: "",
         time: "",
+        execTime: "",
         result: false,
     };
 
     if (response.ok) {
         const result = await response.json();
-        results.time = new Date(result.now).toLocaleString();
-        results.execTime = `${result.time} ns`;
+        var time = new Date(result.currentTime);
+        const hours = String(time.getHours()).padStart(2, '0');
+        const minutes = String(time.getMinutes()).padStart(2, '0');
+        const seconds = String(time.getSeconds()).padStart(2, '0');
+        const day = String(time.getDate()).padStart(2, '0');
+        const month = String(time.getMonth() + 1).padStart(2, '0');
+        results.time = `${hours}:${minutes}:${seconds} ${day}.${month}.${time.getFullYear()}`;
+        results.execTime = `${result.execTime * 1_000_000_000} ns`;
         results.result = result.result.toString();
     } else if (response.status === 400) {
         const result = await response.json();

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PublishConfigData" serverName="helios.cs.ifmo.ru" remoteFilesAllowedToDisappearOnAutoupload="false" confirmBeforeUploading="false">
+    <option name="confirmBeforeUploading" value="false" />
+    <serverData>
+      <paths name="helios.cs.ifmo.ru">
+        <serverdata>
+          <mappings>
+            <mapping deploy="/httpd-root/fcgi-bin" local="$PROJECT_DIR$/build/libs" web="/" />
+            <mapping deploy="/web/lab1" local="$PROJECT_DIR$/front" />
+          </mappings>
+        </serverdata>
+      </paths>
+    </serverData>
+  </component>
+</project>

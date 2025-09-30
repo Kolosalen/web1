@@ -5,19 +5,20 @@
     <title>Laba number 1</title>
     <link rel="stylesheet" href="styles/main.css">
     <script defer src="index.js"></script>
+    <link rel="icon" href="assets/icons8-северная-корея-16.png" type="image/x-icon">
 </head>
 <body>
 <nav class="navbar">
-    <div id="info">
+    <div class="bazanavt" id="info">
         Velgan Eugene
         <br/>
         P3212
         <br/>
-        <span>v. <span class="bazanavt">367134</span></span>
+        <span>v. <span class="version">367134</span></span>
     </div>
 </nav>
 <main class="container">
-    <section class="input-section">
+    <section class="input-section column">
         <form action="/" method="post" id="data-form">
             <label for="x">Select X:</label>
             <select id="x" name="x" required>
@@ -26,14 +27,15 @@
                 <option value="-3">-3</option>
                 <option value="-2">-2</option>
                 <option value="-1">-1</option>
-                <option value="0">0</option>
+                <option value="0" selected>0</option>
                 <option value="1">1</option>
                 <option value="2">2</option>
                 <option value="3">3</option>
             </select>
 
             <label for="y">Enter Y:</label>
-            <input type="number" id="y" name="y" step="any" placeholder="-3.00 до 5.00">
+            <input type="number" id="y" name="y" step="any" placeholder="-5.00 до 3.00" value="0"
+                   min="-5" max="3">
 
             <label for="r">Select R:</label>
             <select id="r" name="r" required>
@@ -47,23 +49,25 @@
             <button type="submit">Submit</button>
         </form>
     </section>
-    <section class="results-section">
+    <section class="results-section column">
         <canvas id="graph" width="300" height="300"></canvas>
-        <table id="result-table">
-            <tr>
-                <th>x</th>
-                <th>y</th>
-                <th>r</th>
-                <th>time</th>
-                <th>execution time</th>
-                <th>result</th>
-            </tr>
-        </table>
+        <div class="table-container">
+            <table id="result-table">
+                <tr>
+                    <th>x</th>
+                    <th>y</th>
+                    <th>r</th>
+                    <th>time</th>
+                    <th>execution time</th>
+                    <th>result</th>
+                </tr>
+            </table>
+        </div>
         <div id="error" hidden></div>
     </section>
 </main>
 <footer id="copyright">
-    <img src="assets/itmo.png" alt="ITMO">
+    <img src="assets/itmoPurple.png" alt="ITMO">
 </footer>
 </body>
 </html>

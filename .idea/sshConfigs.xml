@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SshConfigs">
+    <configs>
+      <sshConfig host="helios.cs.ifmo.ru" id="51826b0e-3b0f-4758-a01f-909a271d910e" keyPath="$USER_HOME$/.ssh/id_rsa" port="2222" nameFormat="DESCRIPTIVE" username="s367134" useOpenSSHConfig="true" />
+    </configs>
+  </component>
+</project>

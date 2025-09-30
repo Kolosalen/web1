@@ -1,23 +1,25 @@
 package ru.velgan.web;
 
-public class Validator {
-    private int x;
-    private float y;
-    private float r;
-    public Validator(String query) throws ValidationException{
-        if (query == null || query.isEmpty()){
-            throw new ValidationException("Empty query");
-        }
-    }
-    public boolean validate(){
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
+public class Validator {
+
+    public static boolean validate(int x, float y, float r){
+        if (x > 3 || x < -5){
+            return false;
+        }
+        if (y > 3 || y < -5){
+            return false;
+        }
+        if (r < 1 || r > 3){
+            return false;
+        }
         return true;
     }
 
-    public boolean validateAndCheck() {
-        if(!validate()){
-            return false;
-        }
+    public static boolean check(int x, float y, float r) {
+
         if (x > 0 && y < 0) {
             return false;
         }

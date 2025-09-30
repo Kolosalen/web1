@@ -11,6 +11,10 @@ repositories {
 
 dependencies {
     implementation files('./libs/fastcgi-lib.jar')
+    // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core
+    implementation("com.fasterxml.jackson.core:jackson-core:2.20.0")
+    // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.20.0")
 }
 
 // Этот блок нужен для сборки fat jar файла
@@ -23,6 +27,7 @@ jar {
     from {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     archiveFileName = 'lab1.jar'
 }
 
